@@ -119,8 +119,10 @@ internal sealed class FileZoomPanFrameInterop
                 return;
             }
 
+#pragma warning disable BL0016 // FileZoomPanFrame handles interop failures at the component boundary.
             module ??= await js.InvokeAsync<IJSObjectReference>(ImportMethod, ModulePath);
             await module.InvokeVoidAsync(InitializeMethod, viewport, content, options);
+#pragma warning restore BL0016
             initialized = true;
         }
         finally
@@ -192,7 +194,9 @@ internal sealed class FileZoomPanFrameInterop
                 return;
             }
 
+#pragma warning disable BL0016 // FileZoomPanFrame handles interop failures at the component boundary.
             await module.InvokeVoidAsync(identifier, arguments);
+#pragma warning restore BL0016
         }
         finally
         {

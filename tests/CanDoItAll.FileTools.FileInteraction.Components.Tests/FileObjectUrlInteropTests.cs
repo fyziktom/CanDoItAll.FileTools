@@ -5,6 +5,7 @@ using Microsoft.JSInterop;
 
 namespace CanDoItAll.FileTools.FileInteraction.Components.Tests;
 
+#pragma warning disable BL0016 // All JS interop here uses in-memory test doubles without a browser circuit.
 public sealed class FileObjectUrlInteropTests : FileToolsBunitContext
 {
     [Theory]
@@ -607,3 +608,4 @@ public sealed class FileObjectUrlInteropTests : FileToolsBunitContext
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 }
+#pragma warning restore BL0016

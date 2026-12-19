@@ -571,7 +571,6 @@ public sealed class ReentrantLoadFailureHost : ComponentBase
 
         request = recoveredRequest;
         source = recoveredSource;
-        StateHasChanged();
     }
 }
 
@@ -643,7 +642,6 @@ public sealed class ReentrantConflictHost : ComponentBase
 
         armed = false;
         showingSecond = true;
-        StateHasChanged();
     }
 
     private static IFileContentSource CreateSource(string text)
@@ -682,7 +680,6 @@ public sealed class ControlledModeHost : ComponentBase
     {
         ModeChangedCalls++;
         request = Request(mode);
-        StateHasChanged();
     }
 
     private static FileInteractionRequest Request(FileInteractionMode mode)

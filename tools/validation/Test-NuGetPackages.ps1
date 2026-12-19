@@ -141,7 +141,7 @@ if ($duplicateIds.Count -ne 0) {
 $buildPropsPath = Join-Path $repositoryRoot 'Directory.Build.props'
 [xml]$buildProps = [System.IO.File]::ReadAllText($buildPropsPath)
 $requiredBuildProperties = [ordered]@{
-    TargetFramework = 'net10.0'
+    TargetFramework = 'net11.0'
     Deterministic = 'true'
     GenerateDocumentationFile = 'true'
     Authors = 'CanDoItAll'
@@ -350,8 +350,8 @@ foreach ($package in $packages) {
         }
 
         $entryNames = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
-        $assemblyEntry = "lib/net10.0/$($package.Assembly).dll"
-        $documentationEntry = "lib/net10.0/$($package.Assembly).xml"
+        $assemblyEntry = "lib/net11.0/$($package.Assembly).dll"
+        $documentationEntry = "lib/net11.0/$($package.Assembly).xml"
         if ($entryNames -cnotcontains $assemblyEntry -or $entryNames -cnotcontains $documentationEntry) {
             throw "Package '$id' must contain '$assemblyEntry' and '$documentationEntry'."
         }
@@ -444,13 +444,30 @@ foreach ($package in $packages) {
             }
         }
 
-        $hasAssetMetadata = $entryNames -ccontains 'build/Microsoft.AspNetCore.StaticWebAssets.props'
-        $hasEndpointMetadata = $entryNames -ccontains 'build/Microsoft.AspNetCore.StaticWebAssetEndpoints.props'
+        $hasAssetTargets = $entryNames -ccontains 'build/Microsoft.AspNetCore.StaticWebAssets.targets'
+        $assetManifest = $archive.GetEntry("build/$id.PackageAssets.json")
         $staticAssets = @($entryNames | Where-Object { $_.StartsWith('staticwebassets/', [System.StringComparison]::Ordinal) -and -not $_.EndsWith('/') })
         $isolatedCssBundles = @($staticAssets | Where-Object { $_.EndsWith('.bundle.scp.css', [System.StringComparison]::Ordinal) })
         if ($package.IsRazorClassLibrary) {
-            if (-not $hasAssetMetadata -or -not $hasEndpointMetadata -or $staticAssets.Count -eq 0 -or $isolatedCssBundles.Count -eq 0) {
+            if (-not $hasAssetTargets -or $null -eq $assetManifest -or $staticAssets.Count -eq 0 -or $isolatedCssBundles.Count -eq 0) {
                 throw "Razor class library '$id' is missing packed static-web-asset metadata, isolated CSS, or content."
+            }
+
+            $reader = [System.IO.StreamReader]::new($assetManifest.Open())
+            try {
+                $manifest = $reader.ReadToEnd() | ConvertFrom-Json -AsHashtable
+            }
+            finally {
+                $reader.Dispose()
+            }
+
+            if ($manifest.ManifestType -cne 'Package' -or $manifest.Endpoints.Count -eq 0) {
+                throw "Razor class library '$id' has invalid package asset metadata."
+            }
+            foreach ($asset in $staticAssets) {
+                if (-not $manifest.Assets.ContainsKey($asset) -or $asset -cnotin $manifest.Endpoints.AssetFile) {
+                    throw "Razor class library '$id' is missing manifest metadata or endpoints for '$asset'."
+                }
             }
 
             $isFileInteractionComponents = $id -eq 'CanDoItAll.FileTools.FileInteraction.Components'
@@ -459,7 +476,7 @@ foreach ($package in $packages) {
                 throw "FileInteraction.Components is missing its collocated object-URL module."
             }
         }
-        elseif ($hasAssetMetadata -or $hasEndpointMetadata -or $staticAssets.Count -ne 0) {
+        elseif ($hasAssetTargets -or $null -ne $assetManifest -or $staticAssets.Count -ne 0) {
             throw "Non-RCL package '$id' unexpectedly contains static-web-asset output."
         }
 
@@ -496,7 +513,7 @@ foreach ($package in $packages) {
 
         $symbolArchive = [System.IO.Compression.ZipFile]::OpenRead($symbolMatches[0].FullName)
         try {
-            $symbolEntry = "lib/net10.0/$($package.Assembly).pdb"
+            $symbolEntry = "lib/net11.0/$($package.Assembly).pdb"
             $symbolEntryNames = @($symbolArchive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
             if ($symbolEntryNames -cnotcontains $symbolEntry) {
                 throw "Symbol package '$expectedSnupkgName' must contain '$symbolEntry'."

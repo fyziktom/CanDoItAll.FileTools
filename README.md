@@ -5,10 +5,10 @@
 [![FileBrowser.Components downloads](https://img.shields.io/nuget/dt/CanDoItAll.FileTools.FileBrowser.Components.svg?logo=nuget&label=FileBrowser%20downloads)](https://www.nuget.org/packages/CanDoItAll.FileTools.FileBrowser.Components)
 [![FileInteraction.Components version](https://img.shields.io/nuget/v/CanDoItAll.FileTools.FileInteraction.Components.svg?logo=nuget&label=FileInteraction)](https://www.nuget.org/packages/CanDoItAll.FileTools.FileInteraction.Components)
 [![FileInteraction.Components downloads](https://img.shields.io/nuget/dt/CanDoItAll.FileTools.FileInteraction.Components.svg?logo=nuget&label=FileInteraction%20downloads)](https://www.nuget.org/packages/CanDoItAll.FileTools.FileInteraction.Components)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/fyziktom/CanDoItAll.FileTools/blob/main/LICENSE)
 
-Storage-neutral .NET and Blazor building blocks for browsing, viewing, and editing file-like resources. The repository targets .NET 10 and keeps application storage drivers, authorization, application-triggered navigation, downloads, clipboard access, and persistence in the host. Browser-native viewer behavior, notably embedded PDF actions, remains browser-owned and is documented as an explicit boundary.
+Storage-neutral .NET and Blazor building blocks for browsing, viewing, and editing file-like resources. The repository targets .NET 11 and keeps application storage drivers, authorization, application-triggered navigation, downloads, clipboard access, and persistence in the host. Browser-native viewer behavior, notably embedded PDF actions, remains browser-owned and is documented as an explicit boundary.
 
 ## Ownership
 
@@ -38,7 +38,7 @@ Install only the right-hand packages needed by the host. In particular, a browse
 
 ## Requirements
 
-- .NET SDK 10.0.403, pinned by `global.json` with latest-patch roll-forward
+- .NET SDK 11.0.101, pinned by `global.json` with latest-patch roll-forward
 - Windows PowerShell 5.1 or PowerShell 7 for packaging and package validation
 
 ## Build and test

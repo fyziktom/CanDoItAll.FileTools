@@ -285,6 +285,7 @@ public sealed class FileZoomPanFrameTests : FileToolsBunitContext
         return property.GetValue(options);
     }
 
+#pragma warning disable BL0016 // All JS interop here uses in-memory test doubles without a browser circuit.
     private sealed class ThrowingJsRuntime : IJSRuntime
     {
         public int ImportAttempts { get; private set; }
@@ -352,3 +353,4 @@ public sealed class FileZoomPanFrameTests : FileToolsBunitContext
         }
     }
 }
+#pragma warning restore BL0016
